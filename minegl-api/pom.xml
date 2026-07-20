@@ -16,5 +16,13 @@
 
     <artifactId>minegl-api</artifactId>
     <packaging>jar</packaging>
+    <dependencies>
+        <dependency>
+            <groupId>org.joml</groupId>
+            <artifactId>joml</artifactId>
+            <version>1.10.8</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
 
 </project>

@@ -1,0 +1,9 @@
+name: MineGLDemo
+version: '${project.version}'
+main: com.epirate163.minegl.demo.MineGLDemoPlugin
+api-version: '${paper.api-version}'
+description: Visual integration tests for MineGL
+author: ePirate163
+
+depend:
+  - MineGL

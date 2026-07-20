@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="
+             http://maven.apache.org/POM/4.0.0
+             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.epirate163</groupId>
+    <artifactId>minegl-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>minegl-api</module>
+        <module>minegl-core</module>
+        <module>minegl-paper</module>
+        <module>minegl-demo</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>
+            UTF-8
+        </project.build.sourceEncoding>
+
+        <maven.compiler.release>25</maven.compiler.release>
+
+        <paper.version>
+            26.2.build.60-beta
+        </paper.version>
+
+        <paper.api-version>26.2</paper.api-version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>
+                https://repo.papermc.io/repository/maven-public/
+            </url>
+        </repository>
+    </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.papermc.paper</groupId>
+                <artifactId>paper-api</artifactId>
+                <version>${paper.version}</version>
+                <scope>provided</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>

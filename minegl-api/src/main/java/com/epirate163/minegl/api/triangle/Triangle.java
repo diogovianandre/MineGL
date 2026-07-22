@@ -33,4 +33,6 @@ public interface Triangle extends MEntity {
 
     TriangleShadingMode getShadingMode();
     void setShadingMode(TriangleShadingMode shadingMode);
+
+    boolean isDegenerate();
 }

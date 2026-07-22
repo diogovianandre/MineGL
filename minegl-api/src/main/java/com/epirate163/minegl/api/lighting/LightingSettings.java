@@ -12,6 +12,8 @@ public record LightingSettings(
         float ambientIntensity,
         float diffuseIntensity
 ) {
+    //TODO: Introduce tolerances
+
     public LightingSettings {
         if (!Float.isFinite(directionX)
                 || !Float.isFinite(directionY)

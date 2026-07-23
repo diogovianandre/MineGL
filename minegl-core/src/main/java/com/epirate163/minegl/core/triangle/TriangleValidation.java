@@ -15,9 +15,7 @@ public final class TriangleValidation {
         Objects.requireNonNull(vertex, name + " must not be null.");
 
         if (!vertex.isFinite()) {
-            throw new IllegalArgumentException(
-                    name + " must contain only finite coordinates."
-            );
+            throw new IllegalArgumentException(name + " must contain only finite coordinates.");
         }
     }
 
@@ -31,27 +29,12 @@ public final class TriangleValidation {
         requireValidVertex(vertex2, "Vertex 2");
     }
 
-    public static boolean isDegenerate(
+    public static void requireValidTriangle(
             Vector3fc vertex1,
             Vector3fc vertex2
     ) {
         requireValidVertex(vertex1, "Vertex 1");
         requireValidVertex(vertex2, "Vertex 2");
-
-        // TODO: Replace exact comparison with a suitable tolerance.
-        return vertex1.cross(vertex2, new Vector3f())
-                .lengthSquared() == 0.0f;
-    }
-
-    public static void requireRenderable(
-            Vector3fc vertex1,
-            Vector3fc vertex2
-    ) {
-        if (isDegenerate(vertex1, vertex2)) {
-            throw new IllegalArgumentException(
-                    "A degenerate triangle cannot be rendered."
-            );
-        }
     }
 
     public static void requireValidVertexIndex(int index) {

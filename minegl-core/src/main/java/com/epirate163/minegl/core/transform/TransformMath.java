@@ -4,48 +4,47 @@ import org.joml.*;
 
 import java.util.Objects;
 
-public final class MatrixMath {
+public final class TransformMath {
 
-    private MatrixMath() {
-    }
+    private TransformMath() {}
 
-    public static Matrix4f child(
-            Matrix4fc parent,
-            Matrix4fc local,
+    public static Matrix4f childTransform(
+            Matrix4fc parentTransform,
+            Matrix4fc localTransform,
             Matrix4f destination
     ) {
-        Objects.requireNonNull(parent, "Parent world matrix must not be null.");
-        Objects.requireNonNull(local, "Local matrix must not be null.");
+        Objects.requireNonNull(parentTransform, "Parent world matrix must not be null.");
+        Objects.requireNonNull(localTransform, "Local matrix must not be null.");
         Objects.requireNonNull(destination, "Destination matrix must not be null.");
 
-        return parent.mul(local, destination);
+        return parentTransform.mul(localTransform, destination);
     }
 
-    public static Matrix4f local(
-            Matrix4fc parent,
-            Matrix4fc child,
+    public static Matrix4f localTransform(
+            Matrix4fc parentTransform,
+            Matrix4fc childTransform,
             Matrix4f destination
     ) {
         Objects.requireNonNull(destination, "Destination matrix must not be null.");
 
-        TransformValidation.requireInvertibleAffine(parent);
+        TransformValidation.requireValidTransform(parentTransform);
 
         Matrix4f parentInverse = new Matrix4f();
-        parent.invertAffine(parentInverse);
+        parentTransform.invertAffine(parentInverse);
 
-        return parentInverse.mul(child, destination);
+        return parentInverse.mul(childTransform, destination);
     }
 
     public static Vector3f transformPosition(
-            Matrix4fc matrix,
+            Matrix4fc transform,
             Vector3fc position,
             Vector3f destination
     ) {
-        Objects.requireNonNull(matrix, "Matrix must not be null.");
+        Objects.requireNonNull(transform, "Matrix must not be null.");
         Objects.requireNonNull(position, "Position must not be null.");
         Objects.requireNonNull(destination, "Destination vector must not be null.");
 
-        return position.mulPosition(matrix, destination);
+        return position.mulPosition(transform, destination);
     }
 
     public static Vector3f transformDirection(

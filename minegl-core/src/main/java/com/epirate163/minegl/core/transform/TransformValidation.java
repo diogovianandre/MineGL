@@ -10,8 +10,6 @@ public final class TransformValidation {
 
     private TransformValidation() {}
 
-    // TODO: Introduce tolerances for near-singular matrices.
-
     public static void requireFinite(Matrix4fc matrix) {
         Objects.requireNonNull(matrix, "Matrix must not be null.");
 
@@ -31,16 +29,18 @@ public final class TransformValidation {
     public static void requireInvertible(Matrix4fc matrix) {
         float determinant = matrix.determinant();
 
+        // TODO: Introduce tolerances for near-singular matrices.
         if (!Float.isFinite(determinant) || determinant == 0.0f) {
             throw new IllegalArgumentException("Matrix must be invertible.");
         }
     }
 
-    public static void requireInvertibleAffine(Matrix4fc matrix) {
+    public static void requireValidTransform(Matrix4fc matrix) {
         requireAffine(matrix);
 
         float determinant = matrix.determinantAffine();
 
+        // TODO: Introduce tolerances for near-singular matrices.
         if (!Float.isFinite(determinant) || determinant == 0.0f) {
             throw new IllegalArgumentException("Matrix must be invertible.");
         }

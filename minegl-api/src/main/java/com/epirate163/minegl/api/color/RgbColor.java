@@ -13,15 +13,15 @@ public record RgbColor(int red, int green, int blue) {
         }
     }
 
-    public RgbColor multiply(float intensity) {
-        if (!Float.isFinite(intensity) || intensity < 0 || intensity > 1) {
-            throw new IllegalArgumentException("Intensity must be finite and between 0 and 1.");
+    public RgbColor multiply(double intensity) {
+        if (!Double.isFinite(intensity) || intensity < 0) {
+            throw new IllegalArgumentException("Intensity must be greater than 0.");
         }
 
         return new RgbColor(
-                Math.round(red * intensity),
-                Math.round(green * intensity),
-                Math.round(blue * intensity)
+                Math.clamp(Math.round(red * intensity), 0, 255),
+                Math.clamp(Math.round(green * intensity), 0, 255),
+                Math.clamp(Math.round(blue * intensity), 0, 255)
         );
     }
 }

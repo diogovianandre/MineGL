@@ -1,0 +1,21 @@
+package com.epirate163.minegl.api.primitive;
+
+import java.util.UUID;
+
+abstract class Primitive {
+    private boolean visible;
+    private UUID uuid;
+
+    protected Primitive() {
+        visible = false;
+        uuid = UUID.randomUUID();
+    }
+
+    public boolean visible() {
+        return visible;
+    }
+
+    public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
+}

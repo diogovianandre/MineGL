@@ -9,12 +9,14 @@ import com.epirate163.minegl.api.transform.Vector3d;
 
 import java.util.Objects;
 
-public class Parallelogram {
+public class Parallelogram extends Primitive {
     private RgbColor color = RgbColor.WHITE;
     private AffineTransform3d transform = InvertibleAffine3d.I();
     private LightingSettings lightingSettings = LightingSettings.defaults();
     private Vector3d cachedUnnormalizedNormal;
     private boolean hasComputedNormal = false;
+    private double opacity;
+
 
     public RgbColor getColor() {
         return color;
@@ -60,5 +62,16 @@ public class Parallelogram {
         Vector3d v2 = new Vector3d(transform.m01(), transform.m11(), transform.m21());
         cachedUnnormalizedNormal = v1.cross(v2);
         hasComputedNormal = true;
+    }
+
+    public double getOpacity() {
+        return opacity;
+    }
+
+    public void setOpacity(double opacity) {
+        if (!Double.isFinite(opacity) || opacity < 0.0 || opacity > 1.0) {
+            throw new IllegalArgumentException("Opacity must be a finite number between 0 and 1");
+        }
+        this.opacity = opacity;
     }
 }

@@ -1,4 +1,7 @@
 package com.epirate163.minegl.api.composite;
 
-public class Holder {
+import com.epirate163.minegl.api.primitive.Primitive;
+
+public abstract class Holder {
+    public abstract Primitive[] getPrimitives();
 }

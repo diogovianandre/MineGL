@@ -4,7 +4,7 @@ import java.util.UUID;
 
 public abstract class Primitive {
     //private boolean visible;
-    private UUID uuid;
+    private final UUID uuid;
 
     protected Primitive() {
         //visible = false;

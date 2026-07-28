@@ -2,8 +2,6 @@ package com.epirate163.minegl.paper.rendering;
 
 import com.epirate163.minegl.api.color.RgbColor;
 import com.epirate163.minegl.api.primitive.Dot;
-import com.epirate163.minegl.api.primitive.Primitive;
-import com.epirate163.minegl.api.transform.InvertibleAffine3d;
 import com.epirate163.minegl.api.transform.Vector3d;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Color;

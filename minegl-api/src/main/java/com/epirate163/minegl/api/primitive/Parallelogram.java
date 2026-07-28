@@ -15,7 +15,7 @@ public class Parallelogram extends Primitive {
     private LightingSettings lightingSettings = LightingSettings.defaults();
     private Vector3d cachedUnnormalizedNormal;
     private boolean hasComputedNormal = false;
-    private double opacity;
+    private double opacity = 1.0;
 
 
     public RgbColor getColor() {

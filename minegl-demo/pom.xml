@@ -29,17 +29,60 @@
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.epirate163</groupId>
+            <artifactId>minegl-paper</artifactId>
+            <version>0.1.0-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
     </dependencies>
 
     <build>
-        <finalName>MineGLDemo</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.2</version>
 
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-                <filtering>true</filtering>
-            </resource>
-        </resources>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+
+                        <configuration>
+                            <!-- Only embed your own MineGL modules. -->
+                            <artifactSet>
+                                <includes>
+                                    <include>com.epirate163:minegl-api</include>
+                                    <include>com.epirate163:minegl-paper</include>
+                                </includes>
+                            </artifactSet>
+
+                            <!-- Do not let the plugin rewrite the project POM. -->
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+
+                            <!-- Avoid accidental class removal while developing. -->
+                            <minimizeJar>false</minimizeJar>
+
+                            <filters>
+                                <!-- Remove signatures that are invalid after merging JARs. -->
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
 </project>

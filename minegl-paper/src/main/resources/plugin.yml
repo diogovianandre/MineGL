@@ -1,6 +1,6 @@
 name: MineGL
 version: '${project.version}'
 main: com.epirate163.minegl.paper.MineGLPlugin
-api-version: '${paper.api-version}'
+api-version: 1.13
 description: A retained-mode graphics library for Minecraft
 author: ePirate163

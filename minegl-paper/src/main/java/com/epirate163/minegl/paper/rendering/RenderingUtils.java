@@ -9,12 +9,12 @@ import org.joml.Matrix4f;
 import java.util.Objects;
 
 class RenderingUtils {
-    private static final double RECTANGLE_WIDTH = 0.150;
-    private static final double RECTANGLE_HEIGHT = 0.275;
+    private static final double RECTANGLE_WIDTH = 0.125;
+    private static final double RECTANGLE_HEIGHT = 0.250;
 
     public static InvertibleAffine3d centeredSquareTransform(double size) {
         return (InvertibleAffine3d) InvertibleAffine3d
-                .translation(0, -size * 0.5, 0)
+                .translation(-size * 0.1, -size * 0.5, 0)
                 .compose(
                         InvertibleAffine3d.scale(size / RECTANGLE_WIDTH , size / RECTANGLE_HEIGHT, size
                         ));
@@ -26,7 +26,7 @@ class RenderingUtils {
 
     public static InvertibleAffine3d offCenterSquareTransform(double size) {
         return (InvertibleAffine3d) InvertibleAffine3d
-                .translation(size * 0.5, 0, 0)
+                .translation(size * 0.4, 0, 0)
                 .compose(
                         InvertibleAffine3d.scale(size / RECTANGLE_WIDTH , size / RECTANGLE_HEIGHT, size
                         ));

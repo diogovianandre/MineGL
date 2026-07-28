@@ -1,9 +1,28 @@
 name: MineGLDemo
 version: '${project.version}'
 main: com.epirate163.minegl.demo.MineGLDemoPlugin
-api-version: '${paper.api-version}'
+api-version: 1.13
 description: Visual integration tests for MineGL
 author: ePirate163
 
-depend:
-  - MineGL
+commands:
+  testprims:
+    description: "Tests all the primitives and holders"
+    usage: "/testprims"
+    aliases: []
+    permission: minegldemo.command.testprims
+    permission-message: "You do not have permission to run this test."
+  endtest:
+    description: "Ends test"
+    usage: "/endtest"
+    aliases: [ ]
+    permission: minegldemo.command.endtest
+    permission-message: "You do not have permission to end this test."
+
+permissions:
+  minegldemo.command.testprims:
+    description: "Tests all the primitives and holders"
+    default: op
+  minegldemo.command.endtest:
+    description: "Ends test"
+    default: op

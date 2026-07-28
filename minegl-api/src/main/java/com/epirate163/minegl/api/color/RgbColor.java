@@ -24,4 +24,10 @@ public record RgbColor(int red, int green, int blue) {
                 Math.clamp(Math.round(blue * intensity), 0, 255)
         );
     }
+
+    public static RgbColor random() {
+        return new RgbColor((int) Math.round(Math.random() * 256),
+                (int) Math.round(Math.random() * 256),
+                (int) Math.round(Math.random() * 256));
+    }
 }

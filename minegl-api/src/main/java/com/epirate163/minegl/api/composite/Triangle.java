@@ -9,14 +9,19 @@ import com.epirate163.minegl.api.transform.Vector3d;
 
 import java.util.Objects;
 
+/* IF TRIANGLE MODIFIED PLEASE CHECK BASELESS PYRAMID, YOU KNOW */
+
 public class Triangle extends Holder {
-    RgbColor color = RgbColor.WHITE;
-    LightingSettings settings = LightingSettings.defaults();
-    Parallelogram[] parallelograms = new Parallelogram[3];
+    private final Parallelogram[] parallelograms;
 
     public Triangle() {
-        setColor(color);
-        setLightingSettings(settings);
+        this.parallelograms = new Parallelogram[] {
+                new Parallelogram(),
+                new Parallelogram(),
+                new Parallelogram()
+        };
+        setColor(RgbColor.WHITE);
+        setLightingSettings(null);
         setVertices(Vector3d.ZERO, Vector3d.E_X, Vector3d.E_Y);
     }
 
@@ -28,7 +33,6 @@ public class Triangle extends Holder {
     }
 
     public void setLightingSettings(LightingSettings settings) {
-        Objects.requireNonNull(settings, "Lighting settings must not be null");
         for (Parallelogram parallelogram : parallelograms) {
             parallelogram.setLightingSettings(settings);
         }
@@ -54,8 +58,8 @@ public class Triangle extends Holder {
                 0.0, 0.0, 1.0, 0.0
         );
         Affine3d transform2 = new Affine3d(
-                -0.5, 0.0, 0.0, 0.5,
-                0.5, 0.5, 0.0, 0.0,
+                0.5, -0.5, 0.0, 0.5,
+                0.0, 0.5, 0.0, 0.0,
                 0.0, 0.0, 1.0, 0.0
         );
         parallelograms[0].setTransform(mainTransform.compose(transform0));
@@ -65,7 +69,7 @@ public class Triangle extends Holder {
 
     @Override
     public Primitive[] getPrimitives() {
-        return parallelograms;
+        return parallelograms.clone();
     }
 
 }

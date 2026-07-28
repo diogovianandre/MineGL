@@ -41,15 +41,13 @@ public final class PaperDot extends PaperPrimitive<TextDisplay, Dot> {
     @Override
     public void update(Dot dot) {
         requireAlive();
-
         display.setTransformationMatrix(
                 RenderingUtils.toMatrix4f(
                         RenderingUtils.centeredSquareTransform(
                                 dot.getSize()
                         )
                 )
-                );
-
+        );
 
         RgbColor color = dot.getColor();
         int alpha = Math.round((float) dot.getOpacity() * 255.0f);

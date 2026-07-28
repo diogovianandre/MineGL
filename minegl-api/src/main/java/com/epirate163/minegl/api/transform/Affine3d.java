@@ -524,10 +524,6 @@ public class Affine3d implements AffineTransform3d {
         );
     }
 
-    
-
-
-
 
 
 

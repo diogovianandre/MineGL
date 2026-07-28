@@ -8,6 +8,6 @@ For normal vector:
 For Nodes:
 - Empty entity flag arguments mean all flags.
 
-
+Null LightingSettings means no shading
 
 

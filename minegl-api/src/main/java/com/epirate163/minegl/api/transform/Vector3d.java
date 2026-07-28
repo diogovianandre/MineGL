@@ -94,6 +94,14 @@ public record Vector3d(
         );
     }
 
+    //TODO: see other return
+    public Vector3d projectOnto(Vector3d vector) {
+        if (vector.isZero()) {
+            throw new IllegalArgumentException("Vector being projected onto cannot be zero.");
+        }
+        return vector.multiply(vector.dot(this)/vector.lengthSquared());
+    }
+
     public double dot(Vector3d other) {
         Objects.requireNonNull(
                 other,

@@ -1,9 +1,9 @@
 package com.epirate163.minegl.demo.command;
 
 import com.epirate163.minegl.api.color.RgbColor;
-import com.epirate163.minegl.api.composite.BaselessPyramid;
-import com.epirate163.minegl.api.composite.ObjHolder;
+import com.epirate163.minegl.api.composite.*;
 import com.epirate163.minegl.api.lighting.LightingSettings;
+import com.epirate163.minegl.api.primitive.Parallelogram;
 import com.epirate163.minegl.api.scene.Scene;
 import com.epirate163.minegl.api.transform.*;
 import com.epirate163.minegl.demo.MineGLDemoPlugin;
@@ -58,9 +58,43 @@ public class TestPrims implements CommandExecutor {
         scene.addOrReplace(pyramid2);
         */
 
+        /*
         ObjHolder holder = new ObjHolder("low_poly_cat");
         holder.setLightingSettings(LightingSettings.defaults());
         scene.addOrReplace(holder);
+        */
+
+        /*
+        CaplessFrustum frustum = new CaplessFrustum(10);
+        frustum.setOrientation(Vector3d.E_Y, Vector3d.E_X);
+        scene.addOrReplace(frustum);
+        */
+
+        /*
+        CaplessPrism prism = new CaplessPrism(20);
+        prism.setOrientation(new Vector3d(-1,-1,0), new Vector3d(1,-1,0));
+        prism.setBaseCenter(new Vector3d(0, 1, 0));
+        prism.setLightingSettings(LightingSettings.defaults());
+        scene.addOrReplace(prism);
+         */
+
+        /*
+        Pyramid pyramid = new Pyramid(32);
+        pyramid.setOrientation(new Vector3d(1,1,0), new Vector3d(1,-1,0));
+        pyramid.setBaseCenter(new Vector3d(0.5, 1, 0.5));
+        pyramid.setColor(RgbColor.GREEN);
+        pyramid.setHeight(2);
+        pyramid.setRadius(0.5);
+        pyramid.setLightingSettings(LightingSettings.defaults());
+        scene.addOrReplace(pyramid);
+        */
+
+        Arrow arrow = new Arrow(10);
+        arrow.setOrientation(Vector3d.E_Y.multiply(8), Vector3d.E_Z);
+        arrow.setColor(RgbColor.RED);
+        arrow.setDimensions(1, 2, 2);
+        scene.addOrReplace(arrow);
+
         scene.update();
 
         plugin.addScene(scene);

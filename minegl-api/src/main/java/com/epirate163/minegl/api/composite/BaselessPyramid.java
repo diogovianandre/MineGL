@@ -32,7 +32,6 @@ public class BaselessPyramid extends Holder {
         this.n = n;
         setColor(RgbColor.WHITE);
         setLightingSettings(null);
-        updateTriangleVectors();
     }
 
     public void setHeight(double height) {
@@ -84,8 +83,6 @@ public class BaselessPyramid extends Holder {
         // Commit only after all calculations and validation succeed.
         this.normal = normalizedNormal;
         this.startingVector = normalizedStartingVector;
-
-        updateTriangleVectors();
     }
 
 
@@ -149,6 +146,6 @@ public class BaselessPyramid extends Holder {
             primitives[3 * i + 1] = trianglePrimitives[1];
             primitives[3 * i + 2] = trianglePrimitives[2];
         }
-        return primitives.clone();
+        return primitives;
     }
 }
